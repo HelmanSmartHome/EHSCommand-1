@@ -1,1 +1,8 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/rewrite-safety-observations.ts';
+import '@/ai/flows/suggest-corrective-actions.ts';
+import '@/ai/flows/generate-toolbox-talks.ts';
+import '@/ai/flows/scan-and-extract-training-records.ts';
+import '@/ai/flows/classify-incidents.ts';
