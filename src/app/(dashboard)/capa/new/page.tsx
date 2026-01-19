@@ -101,7 +101,7 @@ export default function NewCapaPage() {
                 />
               </div>
             </div>
-            <Button onClick={handleSubmit}>
+            <Button onClick={handleSubmit} className="gap-2">
               <PlusCircle />
               Create Action
             </Button>

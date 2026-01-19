@@ -20,6 +20,7 @@ import { Label } from '../ui/label';
 import { Progress } from '../ui/progress';
 import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
 import Image from 'next/image';
+import { toast } from '@/hooks/use-toast';
 
 const toBase64 = (file: File) =>
   new Promise<string>((resolve, reject) => {
@@ -69,6 +70,13 @@ export function TrainingRecordScanner() {
     } finally {
       setIsLoading(false);
     }
+  };
+  
+  const handleSubmit = () => {
+    toast({
+      title: 'Training Record Submitted',
+      description: 'The new training record has been saved.',
+    });
   };
 
   return (
@@ -149,7 +157,7 @@ export function TrainingRecordScanner() {
       </CardContent>
       {result && (
         <CardFooter>
-            <Button>Submit Record</Button>
+            <Button onClick={handleSubmit}>Submit Record</Button>
         </CardFooter>
       )}
     </Card>

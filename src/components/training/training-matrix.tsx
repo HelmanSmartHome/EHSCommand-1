@@ -21,31 +21,48 @@ type EmployeeTraining = {
   courses: { [courseName: string]: { status: TrainingRecord['status']; dueDate: string } | undefined };
 };
 
-const getStatusIcon = (status: TrainingRecord['status'] | 'Not Enrolled') => {
+const getStatusIcon = (status: TrainingRecord['status'] | 'Not Enrolled', dueDate?: string) => {
     let colorClass = 'bg-muted';
     let title = 'Not Enrolled';
+    let content = <p>{title}</p>;
+
     switch (status) {
         case 'Compliant':
             colorClass = 'bg-success';
             title = 'Compliant';
+            content = <p>{title}</p>;
             break;
         case 'Expiring Soon':
             colorClass = 'bg-warning';
             title = 'Expiring Soon';
+            content = (
+                <div>
+                    <p className="font-semibold">{title}</p>
+                    {dueDate && <p className="text-xs text-muted-foreground">Due: {dueDate}</p>}
+                </div>
+            );
             break;
         case 'Overdue':
             colorClass = 'bg-destructive';
             title = 'Overdue';
+            content = (
+                <div>
+                    <p className="font-semibold">{title}</p>
+                    {dueDate && <p className="text-xs text-muted-foreground">Due: {dueDate}</p>}
+                </div>
+            );
             break;
+        default:
+             content = <p>{title}</p>;
     }
     return (
         <TooltipProvider>
             <Tooltip>
                 <TooltipTrigger>
-                    <div className={cn("h-4 w-4 rounded-full", colorClass)} />
+                    <div className={cn("h-4 w-4 rounded-full", colorClass)} title={title} />
                 </TooltipTrigger>
                 <TooltipContent>
-                    <p>{title}</p>
+                    {content}
                 </TooltipContent>
             </Tooltip>
         </TooltipProvider>
@@ -96,10 +113,11 @@ export function TrainingMatrix() {
                         {uniqueCourses.map((courseName) => {
                             const courseData = emp.courses[courseName];
                             const status = courseData?.status || 'Not Enrolled';
+                            const dueDate = courseData?.dueDate;
                             return (
                             <TableCell key={courseName} className="text-center">
                                 <div className="flex justify-center">
-                                    {getStatusIcon(status)}
+                                    {getStatusIcon(status, dueDate)}
                                 </div>
                             </TableCell>
                             );

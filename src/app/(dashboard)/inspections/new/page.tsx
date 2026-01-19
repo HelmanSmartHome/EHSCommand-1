@@ -69,7 +69,7 @@ export default function NewInspectionPage() {
               onChange={(e) => setScheduleDate(e.target.value)}
             />
           </div>
-          <Button onClick={handleSubmit}>
+          <Button onClick={handleSubmit} className="gap-2">
             <PlusCircle />
             Schedule Inspection
           </Button>

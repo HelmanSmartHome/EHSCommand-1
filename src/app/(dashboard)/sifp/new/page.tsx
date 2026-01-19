@@ -4,6 +4,7 @@ import { PageHeader } from '@/components/page-header';
 import { IncidentClassifier } from '@/components/ai/incident-classifier';
 import { Button } from '@/components/ui/button';
 import { toast } from '@/hooks/use-toast';
+import { PlusCircle } from 'lucide-react';
 
 export default function NewSifpPage() {
   
@@ -23,8 +24,12 @@ export default function NewSifpPage() {
         description="Use this form to record any incident or near miss with potential for serious injury or fatality."
       />
       <IncidentClassifier />
-      {/* The IncidentClassifier contains the form logic. We can add a submit button here or modify the component to have a callback. */}
-      {/* For now, the button inside IncidentClassifier can be considered the primary action. */}
+      <div className="flex justify-end pt-4">
+        <Button onClick={handleSubmit} className="gap-2">
+            <PlusCircle />
+            Submit Incident
+        </Button>
+      </div>
     </div>
   );
 }

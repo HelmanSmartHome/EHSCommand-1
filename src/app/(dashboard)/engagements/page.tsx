@@ -72,7 +72,7 @@ export default function EngagementsPage() {
                 rows={8}
               />
             </div>
-            <Button onClick={handleSubmit}>
+            <Button onClick={handleSubmit} className="gap-2">
               <PlusCircle />
               Submit Engagement
             </Button>
