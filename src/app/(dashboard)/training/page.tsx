@@ -12,10 +12,12 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { PlusCircle } from 'lucide-react';
+import { PlusCircle, List, LayoutGrid } from 'lucide-react';
 import { trainingRecordsData } from '@/lib/mock-data';
 import { PageHeader } from '@/components/page-header';
 import { cn } from '@/lib/utils';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { TrainingMatrix } from '@/components/training/training-matrix';
 
 const statusStyles = {
     Compliant: 'bg-green-100 text-green-800',
@@ -35,38 +37,56 @@ export default function TrainingPage() {
           Add Record
         </Button>
       </PageHeader>
-      <Card>
-        <CardContent className="pt-6">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Employee</TableHead>
-                <TableHead>Department</TableHead>
-                <TableHead>Role</TableHead>
-                <TableHead>Course</TableHead>
-                <TableHead>Due Date</TableHead>
-                <TableHead>Status</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {trainingRecordsData.map((record) => (
-                <TableRow key={record.id}>
-                  <TableCell className="font-medium">{record.employee}</TableCell>
-                  <TableCell>{record.department}</TableCell>
-                  <TableCell>{record.role}</TableCell>
-                  <TableCell>{record.course}</TableCell>
-                  <TableCell>{record.dueDate}</TableCell>
-                  <TableCell>
-                    <Badge className={cn(statusStyles[record.status], "hover:bg-opacity-80")}>
-                      {record.status}
-                    </Badge>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </CardContent>
-      </Card>
+
+      <Tabs defaultValue="matrix" className="w-full">
+        <TabsList>
+            <TabsTrigger value="matrix">
+                <LayoutGrid className="mr-2 h-4 w-4" />
+                Matrix View
+            </TabsTrigger>
+            <TabsTrigger value="list">
+                <List className="mr-2 h-4 w-4" />
+                List View
+            </TabsTrigger>
+        </TabsList>
+        <TabsContent value="matrix">
+            <TrainingMatrix />
+        </TabsContent>
+        <TabsContent value="list">
+            <Card>
+                <CardContent className="pt-6">
+                  <Table>
+                    <TableHeader>
+                      <TableRow>
+                        <TableHead>Employee</TableHead>
+                        <TableHead>Department</TableHead>
+                        <TableHead>Role</TableHead>
+                        <TableHead>Course</TableHead>
+                        <TableHead>Due Date</TableHead>
+                        <TableHead>Status</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {trainingRecordsData.map((record) => (
+                        <TableRow key={record.id}>
+                          <TableCell className="font-medium">{record.employee}</TableCell>
+                          <TableCell>{record.department}</TableCell>
+                          <TableCell>{record.role}</TableCell>
+                          <TableCell>{record.course}</TableCell>
+                          <TableCell>{record.dueDate}</TableCell>
+                          <TableCell>
+                            <Badge className={cn(statusStyles[record.status], "hover:bg-opacity-80")}>
+                              {record.status}
+                            </Badge>
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </CardContent>
+            </Card>
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }
