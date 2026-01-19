@@ -31,38 +31,44 @@ export function CriticalAttentionPanel({ data }: { data: CriticalAction[] }) {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead>Item</TableHead>
-              <TableHead>Type</TableHead>
-              <TableHead>Due</TableHead>
-              <TableHead>Owner</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {data.map((item) => (
-              <TableRow key={item.id}>
-                <TableCell className="font-medium">{item.description}</TableCell>
-                <TableCell>
-                  <Badge
-                    variant={
-                      item.type === 'Overdue Action'
-                        ? 'destructive'
-                        : 'accent'
-                    }
-                  >
-                    {item.type}
-                  </Badge>
-                </TableCell>
-                <TableCell>
-                  <TimeAgo date={item.dueDate} />
-                </TableCell>
-                <TableCell>{item.owner}</TableCell>
+        {data.length === 0 ? (
+          <div className="flex h-24 items-center justify-center text-muted-foreground">
+            No critical items requiring attention.
+          </div>
+        ) : (
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Item</TableHead>
+                <TableHead>Type</TableHead>
+                <TableHead>Due</TableHead>
+                <TableHead>Owner</TableHead>
               </TableRow>
-            ))}
-          </TableBody>
-        </Table>
+            </TableHeader>
+            <TableBody>
+              {data.map((item) => (
+                <TableRow key={item.id}>
+                  <TableCell className="font-medium">{item.description}</TableCell>
+                  <TableCell>
+                    <Badge
+                      variant={
+                        item.type === 'Overdue Action'
+                          ? 'destructive'
+                          : 'accent'
+                      }
+                    >
+                      {item.type}
+                    </Badge>
+                  </TableCell>
+                  <TableCell>
+                    <TimeAgo date={item.dueDate} />
+                  </TableCell>
+                  <TableCell>{item.owner}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        )}
       </CardContent>
     </Card>
   );

@@ -1,6 +1,5 @@
 'use client';
 
-import { trainingRecordsData } from '@/lib/mock-data';
 import type { TrainingRecord } from '@/lib/types';
 import {
   Table,
@@ -70,6 +69,7 @@ const getStatusIcon = (status: TrainingRecord['status'] | 'Not Enrolled', dueDat
 }
 
 export function TrainingMatrix() {
+  const trainingRecordsData: TrainingRecord[] = [];
   const uniqueCourses = [...new Set(trainingRecordsData.map((record) => record.course))];
   const uniqueEmployees = [...new Map(trainingRecordsData.map(item => [item.employee, item])).values()];
 
@@ -94,39 +94,45 @@ export function TrainingMatrix() {
             <CardTitle>Training Matrix</CardTitle>
         </CardHeader>
         <CardContent>
-            <div className="overflow-x-auto">
-                <Table>
-                    <TableHeader>
-                    <TableRow>
-                        <TableHead className="min-w-[150px]">Employee</TableHead>
-                        <TableHead className="min-w-[150px]">Role</TableHead>
-                        {uniqueCourses.map((course) => (
-                        <TableHead key={course} className="text-center min-w-[200px] whitespace-nowrap">{course}</TableHead>
-                        ))}
-                    </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                    {matrixData.map((emp) => (
-                        <TableRow key={emp.employee}>
-                        <TableCell className="font-medium">{emp.employee}</TableCell>
-                        <TableCell>{emp.role}</TableCell>
-                        {uniqueCourses.map((courseName) => {
-                            const courseData = emp.courses[courseName];
-                            const status = courseData?.status || 'Not Enrolled';
-                            const dueDate = courseData?.dueDate;
-                            return (
-                            <TableCell key={courseName} className="text-center">
-                                <div className="flex justify-center">
-                                    {getStatusIcon(status, dueDate)}
-                                </div>
-                            </TableCell>
-                            );
-                        })}
+            {trainingRecordsData.length === 0 ? (
+                <div className="flex items-center justify-center h-48 text-muted-foreground">
+                    No training data to display in matrix view.
+                </div>
+            ) : (
+                <div className="overflow-x-auto">
+                    <Table>
+                        <TableHeader>
+                        <TableRow>
+                            <TableHead className="min-w-[150px]">Employee</TableHead>
+                            <TableHead className="min-w-[150px]">Role</TableHead>
+                            {uniqueCourses.map((course) => (
+                            <TableHead key={course} className="text-center min-w-[200px] whitespace-nowrap">{course}</TableHead>
+                            ))}
                         </TableRow>
-                    ))}
-                    </TableBody>
-                </Table>
-            </div>
+                        </TableHeader>
+                        <TableBody>
+                        {matrixData.map((emp) => (
+                            <TableRow key={emp.employee}>
+                            <TableCell className="font-medium">{emp.employee}</TableCell>
+                            <TableCell>{emp.role}</TableCell>
+                            {uniqueCourses.map((courseName) => {
+                                const courseData = emp.courses[courseName];
+                                const status = courseData?.status || 'Not Enrolled';
+                                const dueDate = courseData?.dueDate;
+                                return (
+                                <TableCell key={courseName} className="text-center">
+                                    <div className="flex justify-center">
+                                        {getStatusIcon(status, dueDate)}
+                                    </div>
+                                </TableCell>
+                                );
+                            })}
+                            </TableRow>
+                        ))}
+                        </TableBody>
+                    </Table>
+                </div>
+            )}
         </CardContent>
     </Card>
   );

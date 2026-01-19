@@ -13,7 +13,6 @@ import {
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { PlusCircle, List, LayoutGrid } from 'lucide-react';
-import { trainingRecordsData } from '@/lib/mock-data';
 import { PageHeader } from '@/components/page-header';
 import { cn } from '@/lib/utils';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -28,6 +27,8 @@ const statusVariants: Record<TrainingRecord['status'], 'success' | 'warning' | '
 }
 
 export default function TrainingPage() {
+  const trainingRecordsData: TrainingRecord[] = [];
+
   return (
     <div className="space-y-6">
       <PageHeader
@@ -71,20 +72,28 @@ export default function TrainingPage() {
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {trainingRecordsData.map((record) => (
-                        <TableRow key={record.id}>
-                          <TableCell className="font-medium">{record.employee}</TableCell>
-                          <TableCell>{record.department}</TableCell>
-                          <TableCell>{record.role}</TableCell>
-                          <TableCell>{record.course}</TableCell>
-                          <TableCell>{record.dueDate}</TableCell>
-                          <TableCell>
-                            <Badge variant={statusVariants[record.status]}>
-                              {record.status}
-                            </Badge>
+                      {trainingRecordsData.length === 0 ? (
+                        <TableRow>
+                          <TableCell colSpan={6} className="h-24 text-center">
+                            No training records found.
                           </TableCell>
                         </TableRow>
-                      ))}
+                      ) : (
+                        trainingRecordsData.map((record) => (
+                          <TableRow key={record.id}>
+                            <TableCell className="font-medium">{record.employee}</TableCell>
+                            <TableCell>{record.department}</TableCell>
+                            <TableCell>{record.role}</TableCell>
+                            <TableCell>{record.course}</TableCell>
+                            <TableCell>{record.dueDate}</TableCell>
+                            <TableCell>
+                              <Badge variant={statusVariants[record.status]}>
+                                {record.status}
+                              </Badge>
+                            </TableCell>
+                          </TableRow>
+                        ))
+                      )}
                     </TableBody>
                   </Table>
                 </CardContent>

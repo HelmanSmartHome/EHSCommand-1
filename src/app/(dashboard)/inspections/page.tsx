@@ -13,7 +13,6 @@ import {
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { PlusCircle } from 'lucide-react';
-import { inspectionsData } from '@/lib/mock-data';
 import { PageHeader } from '@/components/page-header';
 import { cn } from '@/lib/utils';
 import type { Inspection } from '@/lib/types';
@@ -27,6 +26,8 @@ const statusVariants: Record<Inspection['status'], 'secondary' | 'default' | 'su
 };
 
 export default function InspectionsPage() {
+  const inspectionsData: Inspection[] = [];
+
   return (
     <div className="space-y-6">
       <PageHeader
@@ -53,19 +54,27 @@ export default function InspectionsPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {inspectionsData.map((inspection) => (
-                <TableRow key={inspection.id}>
-                  <TableCell className="font-medium">{inspection.id}</TableCell>
-                  <TableCell>{inspection.title}</TableCell>
-                  <TableCell>{inspection.inspector}</TableCell>
-                  <TableCell>{inspection.scheduleDate}</TableCell>
-                  <TableCell>
-                    <Badge variant={statusVariants[inspection.status]}>
-                      {inspection.status}
-                    </Badge>
+              {inspectionsData.length === 0 ? (
+                <TableRow>
+                  <TableCell colSpan={5} className="h-24 text-center">
+                    No inspections found.
                   </TableCell>
                 </TableRow>
-              ))}
+              ) : (
+                inspectionsData.map((inspection) => (
+                  <TableRow key={inspection.id}>
+                    <TableCell className="font-medium">{inspection.id}</TableCell>
+                    <TableCell>{inspection.title}</TableCell>
+                    <TableCell>{inspection.inspector}</TableCell>
+                    <TableCell>{inspection.scheduleDate}</TableCell>
+                    <TableCell>
+                      <Badge variant={statusVariants[inspection.status]}>
+                        {inspection.status}
+                      </Badge>
+                    </TableCell>
+                  </TableRow>
+                ))
+              )}
             </TableBody>
           </Table>
         </CardContent>

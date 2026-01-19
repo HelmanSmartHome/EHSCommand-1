@@ -13,7 +13,6 @@ import {
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { PlusCircle } from 'lucide-react';
-import { capaActionsData } from '@/lib/mock-data';
 import { PageHeader } from '@/components/page-header';
 import { cn } from '@/lib/utils';
 import type { CapaAction } from '@/lib/types';
@@ -34,6 +33,8 @@ const statusVariants: Record<CapaAction['status'], 'secondary' | 'default' | 'su
 }
 
 export default function CapaPage() {
+  const capaActionsData: CapaAction[] = [];
+
   return (
     <div className="space-y-6">
       <PageHeader
@@ -62,21 +63,29 @@ export default function CapaPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {capaActionsData.map((action) => (
-                <TableRow key={action.id}>
-                  <TableCell className="font-medium">{action.id}</TableCell>
-                  <TableCell>{action.description}</TableCell>
-                  <TableCell>{action.owner}</TableCell>
-                  <TableCell>
-                    <Badge variant={priorityVariants[action.priority]}>{action.priority}</Badge>
+              {capaActionsData.length === 0 ? (
+                <TableRow>
+                  <TableCell colSpan={7} className="h-24 text-center">
+                    No corrective or preventive actions found.
                   </TableCell>
-                  <TableCell>{action.dueDate}</TableCell>
-                  <TableCell>
-                    <Badge variant={statusVariants[action.status]}>{action.status}</Badge>
-                  </TableCell>
-                  <TableCell>{action.source}</TableCell>
                 </TableRow>
-              ))}
+              ) : (
+                capaActionsData.map((action) => (
+                  <TableRow key={action.id}>
+                    <TableCell className="font-medium">{action.id}</TableCell>
+                    <TableCell>{action.description}</TableCell>
+                    <TableCell>{action.owner}</TableCell>
+                    <TableCell>
+                      <Badge variant={priorityVariants[action.priority]}>{action.priority}</Badge>
+                    </TableCell>
+                    <TableCell>{action.dueDate}</TableCell>
+                    <TableCell>
+                      <Badge variant={statusVariants[action.status]}>{action.status}</Badge>
+                    </TableCell>
+                    <TableCell>{action.source}</TableCell>
+                  </TableRow>
+                ))
+              )}
             </TableBody>
           </Table>
         </CardContent>

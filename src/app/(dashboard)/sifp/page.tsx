@@ -13,7 +13,6 @@ import {
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { CheckCircle2, AlertCircle, PlusCircle } from 'lucide-react';
-import { sifpIncidentsData } from '@/lib/mock-data';
 import { PageHeader } from '@/components/page-header';
 import type { SifpIncident } from '@/lib/types';
 import Link from 'next/link';
@@ -25,6 +24,8 @@ const classificationVariants: Record<SifpIncident['classification'], 'accent' | 
 };
 
 export default function SifpPage() {
+  const sifpIncidentsData: SifpIncident[] = [];
+
   return (
     <div className="space-y-6">
       <PageHeader
@@ -52,32 +53,40 @@ export default function SifpPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {sifpIncidentsData.map((incident) => (
-                <TableRow key={incident.id}>
-                  <TableCell className="font-medium">{incident.id}</TableCell>
-                  <TableCell>{incident.date}</TableCell>
-                  <TableCell>{incident.description}</TableCell>
-                  <TableCell>{incident.energySource}</TableCell>
-                  <TableCell>
-                    <Badge
-                      variant={classificationVariants[incident.classification]}
-                    >
-                      {incident.classification}
-                    </Badge>
-                  </TableCell>
-                  <TableCell>
-                    {incident.controlsVerified ? (
-                      <Badge variant="success">
-                        <CheckCircle2 className="mr-1 h-3 w-3" /> Verified
-                      </Badge>
-                    ) : (
-                      <Badge variant="destructive">
-                        <AlertCircle className="mr-1 h-3 w-3" /> Not Verified
-                      </Badge>
-                    )}
+              {sifpIncidentsData.length === 0 ? (
+                <TableRow>
+                  <TableCell colSpan={6} className="h-24 text-center">
+                    No SIFp incidents found.
                   </TableCell>
                 </TableRow>
-              ))}
+              ) : (
+                sifpIncidentsData.map((incident) => (
+                  <TableRow key={incident.id}>
+                    <TableCell className="font-medium">{incident.id}</TableCell>
+                    <TableCell>{incident.date}</TableCell>
+                    <TableCell>{incident.description}</TableCell>
+                    <TableCell>{incident.energySource}</TableCell>
+                    <TableCell>
+                      <Badge
+                        variant={classificationVariants[incident.classification]}
+                      >
+                        {incident.classification}
+                      </Badge>
+                    </TableCell>
+                    <TableCell>
+                      {incident.controlsVerified ? (
+                        <Badge variant="success">
+                          <CheckCircle2 className="mr-1 h-3 w-3" /> Verified
+                        </Badge>
+                      ) : (
+                        <Badge variant="destructive">
+                          <AlertCircle className="mr-1 h-3 w-3" /> Not Verified
+                        </Badge>
+                      )}
+                    </TableCell>
+                  </TableRow>
+                ))
+              )}
             </TableBody>
           </Table>
         </CardContent>

@@ -4,17 +4,39 @@ import {
   Eye,
   FileText,
 } from 'lucide-react';
-import {
-  kpiData,
-  sifpVsNonSifpData,
-  capaAgingData,
-  criticalActionsData,
-} from '@/lib/mock-data';
 import { KpiCard } from '@/components/dashboard/kpi-card';
 import { SifpTrendChart } from '@/components/dashboard/sifp-trend-chart';
 import { CapaAgingChart } from '@/components/dashboard/capa-aging-chart';
 import { CriticalAttentionPanel } from '@/components/dashboard/critical-attention-panel';
 import Link from 'next/link';
+import type { Kpi, CriticalAction } from '@/lib/types';
+
+const kpiData: Kpi[] = [
+  {
+    title: 'Overdue Actions',
+    value: '0',
+    description: 'Actions past their due date',
+  },
+  {
+    title: 'Actions Due (7 Days)',
+    value: '0',
+    description: 'Actions due in the next week',
+  },
+  {
+    title: 'Open SIFp Items',
+    value: '0',
+    description: 'High-risk items under review',
+  },
+  {
+    title: 'Closed Actions (MTD)',
+    value: '0',
+    description: 'Actions closed this month',
+  },
+];
+
+const sifpVsNonSifpData: { date: string, 'SIFp': number, 'Non-SIFp': number }[] = [];
+const capaAgingData: { name: string, value: number }[] = [];
+const criticalActionsData: CriticalAction[] = [];
 
 export default function DashboardPage() {
   return (
@@ -31,7 +53,7 @@ export default function DashboardPage() {
             </Link>
           </Button>
           <Button asChild variant="outline">
-            <Link href="/inspections">
+            <Link href="/inspections/new">
               <Eye />
               Start Inspection
             </Link>
