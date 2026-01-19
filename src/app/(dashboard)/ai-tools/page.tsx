@@ -5,12 +5,16 @@ import { ObservationRewriter } from '@/components/ai/observation-rewriter';
 import { ActionSuggester } from '@/components/ai/action-suggester';
 import { ToolboxTalkGenerator } from '@/components/ai/toolbox-talk-generator';
 import { IncidentClassifier } from '@/components/ai/incident-classifier';
+import { JhaGenerator } from '@/components/ai/jha-generator';
+import { CommunicationGenerator } from '@/components/ai/communication-generator';
 import {
   ScanLine,
   FilePenLine,
   ListChecks,
   Presentation,
   ShieldAlert,
+  ClipboardList,
+  Megaphone,
 } from 'lucide-react';
 
 export default function AiToolsPage() {
@@ -21,7 +25,7 @@ export default function AiToolsPage() {
         description="Leverage AI to enhance efficiency and insights."
       />
       <Tabs defaultValue="scanner" className="w-full">
-        <TabsList className="grid w-full grid-cols-2 md:grid-cols-5 h-auto">
+        <TabsList className="grid w-full grid-cols-2 md:grid-cols-7 h-auto">
           <TabsTrigger value="scanner">
             <ScanLine className="mr-2" />
             Scanner
@@ -42,6 +46,14 @@ export default function AiToolsPage() {
             <ShieldAlert className="mr-2" />
             Classifier
           </TabsTrigger>
+          <TabsTrigger value="jha_generator">
+            <ClipboardList className="mr-2" />
+            JHA Gen
+          </TabsTrigger>
+          <TabsTrigger value="comms_generator">
+            <Megaphone className="mr-2" />
+            Comms Gen
+          </TabsTrigger>
         </TabsList>
         <TabsContent value="scanner">
           <TrainingRecordScanner />
@@ -57,6 +69,12 @@ export default function AiToolsPage() {
         </TabsContent>
         <TabsContent value="classifier">
           <IncidentClassifier />
+        </TabsContent>
+        <TabsContent value="jha_generator">
+          <JhaGenerator />
+        </TabsContent>
+        <TabsContent value="comms_generator">
+          <CommunicationGenerator />
         </TabsContent>
       </Tabs>
     </div>
