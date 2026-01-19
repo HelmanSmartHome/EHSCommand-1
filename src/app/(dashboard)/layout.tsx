@@ -23,6 +23,7 @@ import {
   ListChecks,
   Megaphone,
   ShieldCheck,
+  KanbanSquare,
 } from 'lucide-react';
 import { NotificationsDropdown } from '@/components/notifications-dropdown';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -35,6 +36,7 @@ const navItems = [
   { href: '/engagements', label: 'Engagements', icon: ClipboardCheck, pageTitle: 'Safety Engagements' },
   { href: '/training', label: 'Training', icon: GraduationCap, pageTitle: 'Training Management' },
   { href: '/communications', label: 'Comms', icon: Megaphone, pageTitle: 'Communications & Reporting' },
+  { href: '/projects', label: 'Projects', icon: KanbanSquare, pageTitle: 'Project Planner' },
   { href: '/ai-tools', label: 'AI Tools', icon: Bot, pageTitle: 'AI Tools Suite' },
 ];
 
