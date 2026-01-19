@@ -10,7 +10,7 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import { commsTemplatesData } from '@/lib/mock-data';
+import { commsTemplates } from '@/lib/comms-templates';
 
 const GenerateCommunicationInputSchema = z.object({
   templateId: z.string().describe('The ID of the communication template to use.'),
@@ -58,7 +58,7 @@ const generateCommunicationFlow = ai.defineFlow(
     outputSchema: GenerateCommunicationOutputSchema,
   },
   async input => {
-    const template = commsTemplatesData.find(t => t.id === input.templateId);
+    const template = commsTemplates.find(t => t.id === input.templateId);
     
     if (!template) {
         throw new Error(`Template with id '${input.templateId}' not found.`);

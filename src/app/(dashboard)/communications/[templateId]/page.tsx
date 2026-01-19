@@ -3,7 +3,7 @@
 import { useParams } from 'next/navigation';
 import { useState } from 'react';
 import { PageHeader } from '@/components/page-header';
-import { commsTemplatesData } from '@/lib/mock-data';
+import { commsTemplates } from '@/lib/comms-templates';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -18,7 +18,7 @@ import { Separator } from '@/components/ui/separator';
 export default function CommunicationTemplatePage() {
   const params = useParams();
   const templateId = params.templateId as string;
-  const template = commsTemplatesData.find((t) => t.id === templateId);
+  const template = commsTemplates.find((t) => t.id === templateId);
 
   const [context, setContext] = useState('');
   const [communication, setCommunication] = useState<GenerateCommunicationOutput | null>(null);

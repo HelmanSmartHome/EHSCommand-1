@@ -4,7 +4,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { commsTemplatesData } from '@/lib/mock-data';
+import { commsTemplates } from '@/lib/comms-templates';
 import { PageHeader } from '@/components/page-header';
 import Link from 'next/link';
 
@@ -16,7 +16,7 @@ export default function CommunicationsPage() {
         description="Centralized safety communications engine for consistent messaging."
       />
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {commsTemplatesData.map((template) => (
+        {commsTemplates.map((template) => (
           <Link href={`/communications/${template.id}`} key={template.id} className="block">
             <Card
               className="hover:shadow-md transition-shadow h-full"

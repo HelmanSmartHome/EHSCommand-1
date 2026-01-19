@@ -12,13 +12,10 @@ import {
   SidebarTrigger,
 } from '@/components/ui/sidebar';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   AlertOctagon,
-  Bell,
   Bot,
   ClipboardCheck,
   GraduationCap,
@@ -27,6 +24,7 @@ import {
   Megaphone,
   ShieldCheck,
 } from 'lucide-react';
+import { NotificationsDropdown } from '@/components/notifications-dropdown';
 
 const navItems = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard, pageTitle: 'Dashboard' },
@@ -106,16 +104,7 @@ export default function DashboardLayout({
             <h1 className="truncate text-xl font-semibold">{title}</h1>
           </div>
           <div className="flex items-center gap-4">
-            <Button variant="ghost" size="icon" className="relative rounded-full">
-              <Bell />
-              <Badge
-                variant="destructive"
-                className="absolute -right-1 -top-1 h-4 w-4 shrink-0 justify-center p-0 text-xs"
-              >
-                3
-              </Badge>
-              <span className="sr-only">Notifications</span>
-            </Button>
+            <NotificationsDropdown />
             <Avatar className="h-9 w-9">
               <AvatarImage
                 src="https://picsum.photos/seed/ehs-user/40/40"
