@@ -3,7 +3,6 @@ import {
   PlusCircle,
   Eye,
   FileText,
-  ClipboardEdit,
 } from 'lucide-react';
 import {
   kpiData,
@@ -28,20 +27,20 @@ export default function DashboardPage() {
           <Button asChild>
             <Link href="/engagements">
               <PlusCircle />
-              Log Incident
+              Log Engagement
             </Link>
           </Button>
-          <Button variant="outline">
-            <ClipboardEdit />
-            Add Engagement
+          <Button asChild variant="outline">
+            <Link href="/inspections">
+              <Eye />
+              Start Inspection
+            </Link>
           </Button>
-          <Button variant="outline">
-            <Eye />
-            Start Inspection
-          </Button>
-          <Button variant="outline">
-            <FileText />
-            Create Communication
+          <Button asChild variant="outline">
+            <Link href="/communications">
+              <FileText />
+              Create Communication
+            </Link>
           </Button>
         </div>
       </div>

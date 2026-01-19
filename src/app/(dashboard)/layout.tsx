@@ -25,6 +25,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { NotificationsDropdown } from '@/components/notifications-dropdown';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const navItems = [
   { href: '/', label: 'Dashboard', icon: LayoutDashboard, pageTitle: 'Dashboard' },
@@ -49,6 +50,7 @@ export default function DashboardLayout({
   }) || navItems[0];
   
   const title = currentNavItem.pageTitle;
+  const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
 
   return (
     <SidebarProvider>
@@ -85,8 +87,8 @@ export default function DashboardLayout({
           <div className="flex items-center gap-3">
             <Avatar className="h-9 w-9">
               <AvatarImage
-                src="https://picsum.photos/seed/ehs-user/40/40"
-                data-ai-hint="person face"
+                src={userAvatar?.imageUrl}
+                data-ai-hint={userAvatar?.imageHint}
               />
               <AvatarFallback>EHS</AvatarFallback>
             </Avatar>
@@ -107,8 +109,8 @@ export default function DashboardLayout({
             <NotificationsDropdown />
             <Avatar className="h-9 w-9">
               <AvatarImage
-                src="https://picsum.photos/seed/ehs-user/40/40"
-                data-ai-hint="person face"
+                src={userAvatar?.imageUrl}
+                data-ai-hint={userAvatar?.imageHint}
               />
               <AvatarFallback>EHS</AvatarFallback>
             </Avatar>

@@ -17,6 +17,7 @@ import { capaActionsData } from '@/lib/mock-data';
 import { PageHeader } from '@/components/page-header';
 import { cn } from '@/lib/utils';
 import type { CapaAction } from '@/lib/types';
+import Link from 'next/link';
 
 const priorityVariants: Record<CapaAction['priority'], 'destructive' | 'accent' | 'secondary' | 'outline'> = {
   Critical: 'destructive',
@@ -39,9 +40,11 @@ export default function CapaPage() {
         title="Corrective & Preventive Actions (CAPA)"
         description="A structured CAPA system designed for real accountability."
       >
-        <Button>
-          <PlusCircle />
-          New Action
+        <Button asChild>
+          <Link href="/capa/new">
+            <PlusCircle />
+            New Action
+          </Link>
         </Button>
       </PageHeader>
       <Card>

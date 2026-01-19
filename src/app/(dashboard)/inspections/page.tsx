@@ -17,6 +17,7 @@ import { inspectionsData } from '@/lib/mock-data';
 import { PageHeader } from '@/components/page-header';
 import { cn } from '@/lib/utils';
 import type { Inspection } from '@/lib/types';
+import Link from 'next/link';
 
 const statusVariants: Record<Inspection['status'], 'secondary' | 'default' | 'success' | 'warning'> = {
   Scheduled: 'secondary',
@@ -32,9 +33,11 @@ export default function InspectionsPage() {
         title="Inspections & Audits"
         description="Digitized inspection management aligned with ISO 45001."
       >
-        <Button>
-          <PlusCircle />
-          Schedule Inspection
+        <Button asChild>
+          <Link href="/inspections/new">
+            <PlusCircle />
+            Schedule Inspection
+          </Link>
         </Button>
       </PageHeader>
       <Card>

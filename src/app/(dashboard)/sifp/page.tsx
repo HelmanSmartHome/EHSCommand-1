@@ -16,6 +16,7 @@ import { CheckCircle2, AlertCircle, PlusCircle } from 'lucide-react';
 import { sifpIncidentsData } from '@/lib/mock-data';
 import { PageHeader } from '@/components/page-header';
 import type { SifpIncident } from '@/lib/types';
+import Link from 'next/link';
 
 const classificationVariants: Record<SifpIncident['classification'], 'accent' | 'success' | 'warning'> = {
   Yes: 'accent',
@@ -30,9 +31,11 @@ export default function SifpPage() {
         title="SIFp Management"
         description="Centralized registry for identifying, tracking, and controlling high-risk events."
       >
-        <Button>
-          <PlusCircle />
-          New SIFp Incident
+        <Button asChild>
+          <Link href="/sifp/new">
+            <PlusCircle />
+            New SIFp Incident
+          </Link>
         </Button>
       </PageHeader>
       <Card>

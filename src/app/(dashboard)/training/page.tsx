@@ -19,6 +19,7 @@ import { cn } from '@/lib/utils';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { TrainingMatrix } from '@/components/training/training-matrix';
 import type { TrainingRecord } from '@/lib/types';
+import Link from 'next/link';
 
 const statusVariants: Record<TrainingRecord['status'], 'success' | 'warning' | 'destructive'> = {
     Compliant: 'success',
@@ -33,9 +34,11 @@ export default function TrainingPage() {
         title="Training Management & Matrix"
         description="A comprehensive training compliance module."
       >
-        <Button>
-          <PlusCircle />
-          Add Record
+        <Button asChild>
+          <Link href="/training/new">
+            <PlusCircle />
+            Add Record
+          </Link>
         </Button>
       </PageHeader>
 
