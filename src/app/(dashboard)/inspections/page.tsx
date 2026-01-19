@@ -16,12 +16,13 @@ import { PlusCircle } from 'lucide-react';
 import { inspectionsData } from '@/lib/mock-data';
 import { PageHeader } from '@/components/page-header';
 import { cn } from '@/lib/utils';
+import type { Inspection } from '@/lib/types';
 
-const statusStyles = {
-  Scheduled: 'bg-blue-100 text-blue-800',
-  'In Progress': 'bg-purple-100 text-purple-800',
-  Completed: 'bg-green-100 text-green-800',
-  'Follow-up Required': 'bg-yellow-100 text-yellow-800',
+const statusVariants: Record<Inspection['status'], 'secondary' | 'default' | 'success' | 'warning'> = {
+  Scheduled: 'secondary',
+  'In Progress': 'default',
+  Completed: 'success',
+  'Follow-up Required': 'warning',
 };
 
 export default function InspectionsPage() {
@@ -56,7 +57,7 @@ export default function InspectionsPage() {
                   <TableCell>{inspection.inspector}</TableCell>
                   <TableCell>{inspection.scheduleDate}</TableCell>
                   <TableCell>
-                    <Badge className={cn(statusStyles[inspection.status], "hover:bg-opacity-80")}>
+                    <Badge variant={statusVariants[inspection.status]}>
                       {inspection.status}
                     </Badge>
                   </TableCell>

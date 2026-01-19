@@ -18,11 +18,12 @@ import { PageHeader } from '@/components/page-header';
 import { cn } from '@/lib/utils';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { TrainingMatrix } from '@/components/training/training-matrix';
+import type { TrainingRecord } from '@/lib/types';
 
-const statusStyles = {
-    Compliant: 'bg-green-100 text-green-800',
-    'Expiring Soon': 'bg-yellow-100 text-yellow-800',
-    Overdue: 'bg-red-100 text-red-800',
+const statusVariants: Record<TrainingRecord['status'], 'success' | 'warning' | 'destructive'> = {
+    Compliant: 'success',
+    'Expiring Soon': 'warning',
+    Overdue: 'destructive',
 }
 
 export default function TrainingPage() {
@@ -75,7 +76,7 @@ export default function TrainingPage() {
                           <TableCell>{record.course}</TableCell>
                           <TableCell>{record.dueDate}</TableCell>
                           <TableCell>
-                            <Badge className={cn(statusStyles[record.status], "hover:bg-opacity-80")}>
+                            <Badge variant={statusVariants[record.status]}>
                               {record.status}
                             </Badge>
                           </TableCell>

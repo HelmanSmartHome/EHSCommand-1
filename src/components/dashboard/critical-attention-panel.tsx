@@ -16,7 +16,7 @@ import {
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { AlertTriangle } from 'lucide-react';
-import { formatDistanceToNow } from 'date-fns';
+import { TimeAgo } from '@/components/time-ago';
 
 export function CriticalAttentionPanel({ data }: { data: CriticalAction[] }) {
   return (
@@ -49,19 +49,14 @@ export function CriticalAttentionPanel({ data }: { data: CriticalAction[] }) {
                     variant={
                       item.type === 'Overdue Action'
                         ? 'destructive'
-                        : 'outline'
-                    }
-                    className={
-                      item.type === 'SIFp Control Gap'
-                        ? 'border-accent text-accent'
-                        : ''
+                        : 'accent'
                     }
                   >
                     {item.type}
                   </Badge>
                 </TableCell>
                 <TableCell>
-                  {formatDistanceToNow(new Date(item.dueDate), { addSuffix: true })}
+                  <TimeAgo date={item.dueDate} />
                 </TableCell>
                 <TableCell>{item.owner}</TableCell>
               </TableRow>

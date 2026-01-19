@@ -22,19 +22,19 @@ type EmployeeTraining = {
 };
 
 const getStatusIcon = (status: TrainingRecord['status'] | 'Not Enrolled') => {
-    let colorClass = 'bg-gray-300';
+    let colorClass = 'bg-muted';
     let title = 'Not Enrolled';
     switch (status) {
         case 'Compliant':
-            colorClass = 'bg-green-500';
+            colorClass = 'bg-success';
             title = 'Compliant';
             break;
         case 'Expiring Soon':
-            colorClass = 'bg-yellow-500';
+            colorClass = 'bg-warning';
             title = 'Expiring Soon';
             break;
         case 'Overdue':
-            colorClass = 'bg-red-500';
+            colorClass = 'bg-destructive';
             title = 'Overdue';
             break;
     }

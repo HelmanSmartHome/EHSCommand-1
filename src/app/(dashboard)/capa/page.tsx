@@ -16,19 +16,20 @@ import { PlusCircle } from 'lucide-react';
 import { capaActionsData } from '@/lib/mock-data';
 import { PageHeader } from '@/components/page-header';
 import { cn } from '@/lib/utils';
+import type { CapaAction } from '@/lib/types';
 
-const priorityStyles = {
-  Critical: 'bg-red-500 text-white',
-  High: 'bg-orange-500 text-white',
-  Medium: 'bg-yellow-500 text-black',
-  Low: 'bg-blue-500 text-white',
+const priorityVariants: Record<CapaAction['priority'], 'destructive' | 'accent' | 'secondary' | 'outline'> = {
+  Critical: 'destructive',
+  High: 'accent',
+  Medium: 'secondary',
+  Low: 'outline',
 };
 
-const statusStyles = {
-    'Open': 'bg-blue-100 text-blue-800',
-    'In Progress': 'bg-purple-100 text-purple-800',
-    'Completed': 'bg-green-100 text-green-800',
-    'Overdue': 'bg-red-100 text-red-800',
+const statusVariants: Record<CapaAction['status'], 'secondary' | 'default' | 'success' | 'destructive'> = {
+    'Open': 'secondary',
+    'In Progress': 'default',
+    'Completed': 'success',
+    'Overdue': 'destructive',
 }
 
 export default function CapaPage() {
@@ -64,11 +65,11 @@ export default function CapaPage() {
                   <TableCell>{action.description}</TableCell>
                   <TableCell>{action.owner}</TableCell>
                   <TableCell>
-                    <Badge className={cn(priorityStyles[action.priority], "hover:bg-opacity-80")}>{action.priority}</Badge>
+                    <Badge variant={priorityVariants[action.priority]}>{action.priority}</Badge>
                   </TableCell>
                   <TableCell>{action.dueDate}</TableCell>
                   <TableCell>
-                    <Badge className={cn(statusStyles[action.status], "hover:bg-opacity-80")}>{action.status}</Badge>
+                    <Badge variant={statusVariants[action.status]}>{action.status}</Badge>
                   </TableCell>
                   <TableCell>{action.source}</TableCell>
                 </TableRow>

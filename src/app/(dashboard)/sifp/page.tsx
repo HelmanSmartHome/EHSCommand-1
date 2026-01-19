@@ -2,9 +2,6 @@ import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
 } from '@/components/ui/card';
 import {
   Table,
@@ -15,14 +12,15 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { CheckCircle2, AlertCircle, Clock, PlusCircle } from 'lucide-react';
+import { CheckCircle2, AlertCircle, PlusCircle } from 'lucide-react';
 import { sifpIncidentsData } from '@/lib/mock-data';
 import { PageHeader } from '@/components/page-header';
+import type { SifpIncident } from '@/lib/types';
 
-const classificationStyles = {
-  Yes: 'border-accent text-accent',
-  No: 'border-green-500 text-green-600',
-  'Under Review': 'border-yellow-500 text-yellow-600',
+const classificationVariants: Record<SifpIncident['classification'], 'accent' | 'success' | 'warning'> = {
+  Yes: 'accent',
+  No: 'success',
+  'Under Review': 'warning',
 };
 
 export default function SifpPage() {
@@ -59,15 +57,14 @@ export default function SifpPage() {
                   <TableCell>{incident.energySource}</TableCell>
                   <TableCell>
                     <Badge
-                      variant="outline"
-                      className={classificationStyles[incident.classification]}
+                      variant={classificationVariants[incident.classification]}
                     >
                       {incident.classification}
                     </Badge>
                   </TableCell>
                   <TableCell>
                     {incident.controlsVerified ? (
-                      <Badge className="bg-green-100 text-green-800 hover:bg-green-200">
+                      <Badge variant="success">
                         <CheckCircle2 className="mr-1 h-3 w-3" /> Verified
                       </Badge>
                     ) : (
